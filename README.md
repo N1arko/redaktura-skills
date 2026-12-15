@@ -4,20 +4,28 @@
 
 Текстовые скиллы основаны на практиках Людмилы Сарычевой ([gladlax.ru](https://gladlax.ru)) и собраны совместно с Никитой Архиповым ([niar42.com](https://niar42.com)). Скилл `design` собрал Никита Архипов.
 
-Папки совместимы с клиентами, которые читают скиллы в формате `SKILL.md`: Claude Code, Codex и другие агенты с поддержкой Agent Skills. Для Claude Code набор доступен как плагин из собственного marketplace, для Codex дополнительно есть `agents/openai.yaml`.
+Папки совместимы с клиентами, которые читают скиллы в формате `SKILL.md`: Claude Code, Codex и другие агенты с поддержкой Agent Skills. Для Claude Code репозиторий сам служит marketplace: набор ставится из него одним плагином. Для Codex в каждой папке есть `agents/openai.yaml`.
 
 ## Быстрая установка через агента
 
-Скопируйте агенту этот промт. Без автообновлений достаточно первого абзаца — до слов «Сохрани репозиторий».
+Скопируйте агенту этот промт. Если обновления не нужны, хватит части до слов «Настрой обновления».
 
 ```text
-Установи весь набор скиллов из https://github.com/N1arko/redaktura-skills для текущего пользователя. В Claude Code добавь marketplace N1arko/redaktura-skills и установи плагин redaktura-skills@redaktura-skills в user scope. В Codex и других клиентах Agent Skills установи как personal skills папки redpolitika, redaktura, statya, post, promo, ux-copy и design. Проверь, что доступны все семь скиллов.
+Установи набор скиллов из https://github.com/N1arko/redaktura-skills для текущего пользователя.
 
-Сохрани репозиторий как источник обновлений способом, подходящим для текущего клиента. В Claude Code используй уже добавленный marketplace: включи для redaktura-skills встроенное auto-update. Если переключатель доступен только пользователю, дай один завершающий шаг: `/plugin` → `Marketplaces` → `redaktura-skills` → `Enable auto-update`. Отдельную ежемесячную задачу для Claude Code не создавай.
+В Claude Code этот репозиторий подключается как marketplace плагинов. Добавь его и установи плагин: `claude plugin marketplace add N1arko/redaktura-skills`, затем `claude plugin install redaktura-skills@redaktura-skills --scope user`.
 
-Если клиент не умеет обновлять marketplace, сохрани управляемую Git-копию в постоянной служебной папке пользователя и подключи из неё папки скиллов. Используй ссылки на папки, когда клиент и операционная система их поддерживают. В остальных случаях настрой безопасное копирование с сохранением предыдущей версии. Создай постоянную локальную задачу «Обновление redaktura-skills» на 1-е число каждого месяца в 10:00 по местному времени. На каждом запуске проверяй origin/main. Применяй обновление только через fast-forward, если локальная копия не изменена и новая версия содержит все семь скиллов. Сообщай результат одной короткой сводкой; при локальных изменениях, конфликте или ошибке сохраняй текущую версию и запрашивай ручную проверку.
+В Codex и других клиентах с поддержкой Agent Skills установи как личные скиллы пользователя папки redpolitika, redaktura, statya, post, promo, ux-copy и design.
 
-После настройки сразу проверь обновления. Если клиент не поддерживает ни автообновление marketplace, ни постоянные локальные задачи, установи скиллы и сообщи об этом ограничении.
+Проверь, что доступны все семь скиллов.
+
+Настрой обновления.
+
+В Claude Code обновления приходят через тот же marketplace, но автообновление для него изначально выключено. Включи его: в пользовательском settings.json, в записи extraKnownMarketplaces для redaktura-skills, поставь "autoUpdate": true. Если менять настройки нельзя, дай человеку один завершающий шаг: `/plugin` → `Marketplaces` → `redaktura-skills` → `Enable auto-update`. Задачу по расписанию для Claude Code не создавай.
+
+В Codex и других клиентах набор стоит обычными папками и сам не обновляется. Сохрани Git-копию репозитория в постоянной служебной папке пользователя и подключи скиллы из неё: ссылками на папки, если клиент и операционная система их поддерживают, иначе копированием с сохранением предыдущей версии. Создай постоянную локальную задачу «Обновление redaktura-skills» на 1-е число каждого месяца в 10:00 по местному времени. На каждом запуске задача проверяет origin/main и применяет обновление только через fast-forward, если локальная копия не изменена и в новой версии есть все семь скиллов. Результат — одна короткая сводка. При локальных изменениях, конфликте или ошибке оставь текущую версию и попроси человека проверить вручную.
+
+После настройки сразу проверь обновления. Если в клиенте нельзя создать постоянную задачу, установи скиллы и скажи об этом ограничении.
 ```
 
 Для установки одного скилла:
@@ -26,7 +34,7 @@
 Установи ux-copy из https://github.com/N1arko/redaktura-skills.
 ```
 
-Рекомендуется ставить весь набор: `statya`, `post`, `promo` и `ux-copy` используют справочники `redaktura` на финальной проверке, а `design` берёт текст страницы у `promo` и `ux-copy`.
+Лучше ставить весь набор: `statya`, `post`, `promo` и `ux-copy` используют справочники `redaktura` на финальной проверке, а `design` берёт текст страницы у `promo` и `ux-copy`.
 
 ## Ручная установка
 
@@ -54,6 +62,13 @@ claude plugin install redaktura-skills@redaktura-skills --scope user
 ```
 
 Чтобы получать обновления после запусков Claude Code, откройте `/plugin` → `Marketplaces` → `redaktura-skills` → `Enable auto-update`. У сторонних marketplace автообновление изначально выключено. Обновлённый плагин подключится после `/reload-plugins` или при следующем запуске Claude Code.
+
+Обновить набор вручную:
+
+```bash
+claude plugin marketplace update redaktura-skills
+claude plugin update redaktura-skills@redaktura-skills
+```
 
 Если набор уже установлен отдельными папками в `~/.claude/skills`, сначала проверьте плагин. Затем удалите старые копии, чтобы в Claude не осталось двух версий одних скиллов.
 
@@ -117,10 +132,10 @@ Copy-Item -Recurse -Force ".\redaktura-skills\design" ".\.claude\skills\"
 Установи все скиллы из https://github.com/N1arko/redaktura-skills: redpolitika, redaktura, statya, post, promo, ux-copy, design.
 ```
 
-Если используете установочный скрипт Codex:
+Или запустите установочный скрипт, который идёт вместе с Codex. Он кладёт папки в `~/.codex/skills`:
 
 ```bash
-install-skill-from-github.py --repo N1arko/redaktura-skills --path redpolitika redaktura statya post promo ux-copy design
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py --repo N1arko/redaktura-skills --path redpolitika redaktura statya post promo ux-copy design
 ```
 
 Ручная установка:
@@ -237,13 +252,16 @@ redaktura-skills/
 │   └── plugin.json
 ├── redpolitika/
 │   ├── SKILL.md
+│   ├── agents/
 │   ├── assets/
 │   └── references/
 ├── redaktura/
 │   ├── SKILL.md
+│   ├── agents/
 │   └── references/
 ├── statya/
 │   ├── SKILL.md
+│   ├── agents/
 │   └── references/
 ├── post/
 │   ├── SKILL.md
@@ -255,6 +273,7 @@ redaktura-skills/
 │   └── references/
 ├── ux-copy/
 │   ├── SKILL.md
+│   ├── agents/
 │   └── references/
 ├── design/
 │   ├── SKILL.md
