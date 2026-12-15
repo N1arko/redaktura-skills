@@ -1,8 +1,8 @@
 ---
 name: promo
-description: "Продающие страницы и представительские тексты на русском языке: лендинги, промостраницы, страницы продукта, услуги, тексты о себе, профили, отклики, страницы компании, миссии и пресс-релизы. Use this skill whenever the user asks to write, audit, structure, or improve a Russian landing page, promo page, sales page, product page, service page, about-me text, job application, company page, mission, press release, homepage copy, or text describing services. Триггеры: «лендинг», «промостраница», «продающий текст», «страница продукта», «текст о себе», «отклик на вакансию», «о компании», «миссия», «пресс-релиз», «опиши мои услуги», «текст для главной». Для коротких постов см. skill post; для статей и лонгридов — statya; для текстов интерфейса — ux-copy."
+description: "Продающие страницы и представительские тексты на русском языке: лендинги, промостраницы, страницы продукта, услуги, тексты о себе, профили, отклики, страницы компании, миссии и пресс-релизы. Use this skill whenever the user asks to write, audit, structure, or improve a Russian landing page, promo page, sales page, product page, service page, about-me text, job application, company page, mission, press release, homepage copy, or text describing services. Триггеры: «лендинг», «промостраница», «продающий текст», «страница продукта», «текст о себе», «отклик на вакансию», «о компании», «миссия», «пресс-релиз», «опиши мои услуги», «текст для главной». Для коротких постов см. skill post; для статей и лонгридов — statya; для текстов интерфейса — ux-copy; для дизайна и вёрстки страницы — design."
 metadata:
-  version: 0.1.4
+  version: 0.1.5
   authors: Люда Сарычева, Никита Архипов
 ---
 
@@ -117,3 +117,4 @@ metadata:
 - `post` — короткие посты для соцсетей и каналов.
 - `statya` — статьи, лонгриды, экспертные материалы.
 - `ux-copy` — интерфейсные тексты, формы, ошибки, пустые состояния.
+- `design` — дизайн и вёрстка страницы по готовому тексту.

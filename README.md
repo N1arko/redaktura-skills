@@ -1,8 +1,8 @@
 # redaktura-skills
 
-Набор Agent Skills для редполитики, редактуры, статей, постов, промотекстов и UX-текстов на русском языке.
+Набор Agent Skills на русском языке: редполитика, редактура, статьи, посты, промотексты, UX-тексты и дизайн страниц и интерфейсов.
 
-Метод основан на практиках Людмилы Сарычевой ([gladlax.ru](https://gladlax.ru)) и собран совместно с Никитой Архиповым ([niar42.com](https://niar42.com)).
+Текстовые скиллы основаны на практиках Людмилы Сарычевой ([gladlax.ru](https://gladlax.ru)) и собраны совместно с Никитой Архиповым ([niar42.com](https://niar42.com)). Скилл `design` собрал Никита Архипов.
 
 Папки совместимы с клиентами, которые читают скиллы в формате `SKILL.md`: Claude Code, Codex и другие агенты с поддержкой Agent Skills. Для Claude Code набор доступен как плагин из собственного marketplace, для Codex дополнительно есть `agents/openai.yaml`.
 
@@ -11,11 +11,11 @@
 Скопируйте агенту этот промт. Без автообновлений достаточно первого абзаца — до слов «Сохрани репозиторий».
 
 ```text
-Установи весь набор скиллов из https://github.com/N1arko/redaktura-skills для текущего пользователя. В Claude Code добавь marketplace N1arko/redaktura-skills и установи плагин redaktura-skills@redaktura-skills в user scope. В Codex и других клиентах Agent Skills установи как personal skills папки redpolitika, redaktura, statya, post, promo и ux-copy. Проверь, что доступны все шесть скиллов.
+Установи весь набор скиллов из https://github.com/N1arko/redaktura-skills для текущего пользователя. В Claude Code добавь marketplace N1arko/redaktura-skills и установи плагин redaktura-skills@redaktura-skills в user scope. В Codex и других клиентах Agent Skills установи как personal skills папки redpolitika, redaktura, statya, post, promo, ux-copy и design. Проверь, что доступны все семь скиллов.
 
 Сохрани репозиторий как источник обновлений способом, подходящим для текущего клиента. В Claude Code используй уже добавленный marketplace: включи для redaktura-skills встроенное auto-update. Если переключатель доступен только пользователю, дай один завершающий шаг: `/plugin` → `Marketplaces` → `redaktura-skills` → `Enable auto-update`. Отдельную ежемесячную задачу для Claude Code не создавай.
 
-Если клиент не умеет обновлять marketplace, сохрани управляемую Git-копию в постоянной служебной папке пользователя и подключи из неё папки скиллов. Используй ссылки на папки, когда клиент и операционная система их поддерживают. В остальных случаях настрой безопасное копирование с сохранением предыдущей версии. Создай постоянную локальную задачу «Обновление redaktura-skills» на 1-е число каждого месяца в 10:00 по местному времени. На каждом запуске проверяй origin/main. Применяй обновление только через fast-forward, если локальная копия не изменена и новая версия содержит все шесть скиллов. Сообщай результат одной короткой сводкой; при локальных изменениях, конфликте или ошибке сохраняй текущую версию и запрашивай ручную проверку.
+Если клиент не умеет обновлять marketplace, сохрани управляемую Git-копию в постоянной служебной папке пользователя и подключи из неё папки скиллов. Используй ссылки на папки, когда клиент и операционная система их поддерживают. В остальных случаях настрой безопасное копирование с сохранением предыдущей версии. Создай постоянную локальную задачу «Обновление redaktura-skills» на 1-е число каждого месяца в 10:00 по местному времени. На каждом запуске проверяй origin/main. Применяй обновление только через fast-forward, если локальная копия не изменена и новая версия содержит все семь скиллов. Сообщай результат одной короткой сводкой; при локальных изменениях, конфликте или ошибке сохраняй текущую версию и запрашивай ручную проверку.
 
 После настройки сразу проверь обновления. Если клиент не поддерживает ни автообновление marketplace, ни постоянные локальные задачи, установи скиллы и сообщи об этом ограничении.
 ```
@@ -26,7 +26,7 @@
 Установи ux-copy из https://github.com/N1arko/redaktura-skills.
 ```
 
-Рекомендуется ставить весь набор: `statya`, `post`, `promo` и `ux-copy` используют справочники `redaktura` на финальной проверке.
+Рекомендуется ставить весь набор: `statya`, `post`, `promo` и `ux-copy` используют справочники `redaktura` на финальной проверке, а `design` берёт текст страницы у `promo` и `ux-copy`.
 
 ## Ручная установка
 
@@ -50,6 +50,7 @@ claude plugin install redaktura-skills@redaktura-skills --scope user
 /redaktura-skills:post
 /redaktura-skills:promo
 /redaktura-skills:ux-copy
+/redaktura-skills:design
 ```
 
 Чтобы получать обновления после запусков Claude Code, откройте `/plugin` → `Marketplaces` → `redaktura-skills` → `Enable auto-update`. У сторонних marketplace автообновление изначально выключено. Обновлённый плагин подключится после `/reload-plugins` или при следующем запуске Claude Code.
@@ -67,7 +68,7 @@ macOS / Linux:
 ```bash
 git clone https://github.com/N1arko/redaktura-skills.git
 mkdir -p ~/.claude/skills
-cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy} ~/.claude/skills/
+cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy,design} ~/.claude/skills/
 ```
 
 Windows PowerShell:
@@ -81,6 +82,7 @@ Copy-Item -Recurse -Force ".\redaktura-skills\statya" "$HOME\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\post" "$HOME\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\promo" "$HOME\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\ux-copy" "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force ".\redaktura-skills\design" "$HOME\.claude\skills\"
 ```
 
 Проектные скиллы:
@@ -89,7 +91,7 @@ macOS / Linux:
 
 ```bash
 mkdir -p .claude/skills
-cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy} .claude/skills/
+cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy,design} .claude/skills/
 ```
 
 Windows PowerShell:
@@ -102,22 +104,23 @@ Copy-Item -Recurse -Force ".\redaktura-skills\statya" ".\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\post" ".\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\promo" ".\.claude\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\ux-copy" ".\.claude\skills\"
+Copy-Item -Recurse -Force ".\redaktura-skills\design" ".\.claude\skills\"
 ```
 
-При установке отдельными папками скиллы вызываются напрямую: `/redaktura`, `/redpolitika`, `/statya`, `/post`, `/promo`, `/ux-copy`.
+При установке отдельными папками скиллы вызываются напрямую: `/redaktura`, `/redpolitika`, `/statya`, `/post`, `/promo`, `/ux-copy`, `/design`.
 
 ### Codex
 
 Попросите Codex установить набор из репозитория:
 
 ```text
-Установи все скиллы из https://github.com/N1arko/redaktura-skills: redpolitika, redaktura, statya, post, promo, ux-copy.
+Установи все скиллы из https://github.com/N1arko/redaktura-skills: redpolitika, redaktura, statya, post, promo, ux-copy, design.
 ```
 
 Если используете установочный скрипт Codex:
 
 ```bash
-install-skill-from-github.py --repo N1arko/redaktura-skills --path redpolitika redaktura statya post promo ux-copy
+install-skill-from-github.py --repo N1arko/redaktura-skills --path redpolitika redaktura statya post promo ux-copy design
 ```
 
 Ручная установка:
@@ -127,7 +130,7 @@ macOS / Linux:
 ```bash
 git clone https://github.com/N1arko/redaktura-skills.git
 mkdir -p ~/.codex/skills
-cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy} ~/.codex/skills/
+cp -R redaktura-skills/{redpolitika,redaktura,statya,post,promo,ux-copy,design} ~/.codex/skills/
 ```
 
 Windows PowerShell:
@@ -141,11 +144,12 @@ Copy-Item -Recurse -Force ".\redaktura-skills\statya" "$HOME\.codex\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\post" "$HOME\.codex\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\promo" "$HOME\.codex\skills\"
 Copy-Item -Recurse -Force ".\redaktura-skills\ux-copy" "$HOME\.codex\skills\"
+Copy-Item -Recurse -Force ".\redaktura-skills\design" "$HOME\.codex\skills\"
 ```
 
 ### Другие агенты
 
-Скопируйте нужные папки в директорию, где агент ищет skills. Каждая папка автономна по формату: внутри есть `SKILL.md`, а дополнительные материалы лежат в `references/` или `assets/`.
+Скопируйте нужные папки в директорию, где агент ищет skills. Каждая папка автономна по формату: внутри есть `SKILL.md`, а дополнительные материалы лежат в `references/`, `assets/` или `scripts/`.
 
 ## Скиллы
 
@@ -157,6 +161,7 @@ Copy-Item -Recurse -Force ".\redaktura-skills\ux-copy" "$HOME\.codex\skills\"
 | `post` | Пишет и усиливает короткие посты: одна мысль, хук, тело, финал, площадка |
 | `promo` | Собирает лендинги, промостраницы, тексты о себе, страницы компании и пресс-релизы |
 | `ux-copy` | Пишет и правит тексты интерфейса: кнопки, ошибки, формы, пустые состояния, уведомления |
+| `design` | Собирает и правит страницы и интерфейсы целиком: материал проекта, ход и первый экран, структура разделов, типографика, просмотр готовой страницы |
 
 ## Пример: одна новость, три результата
 
@@ -179,6 +184,21 @@ Copy-Item -Recurse -Force ".\redaktura-skills\ux-copy" "$HOME\.codex\skills\"
 
 Вместе с текстом скиллы возвращают вопросы по фактуре — то, что агент не вправе выдумать: будет ли приложен снимок, какая аудитория у канала.
 
+## Пример: лендинг с `design` и без
+
+Мы дали агенту заметки тренера по плаванию и попросили начать лендинг с первого экрана — без `design` и с ним. То же повторили с сервисом для садовых товариществ. Модель, задание и текстовые скиллы в паре одни и те же; тренер и сервис вымышлены.
+
+| Без `design` | С `design` |
+|---|---|
+| ![Тренер по плаванию без скилла: заголовок «Научиться плавать можно в любом возрасте», справа карточка с нарисованной водой](examples/design-landing/plavanie-bez-skilla.png) | ![Тренер по плаванию со скиллом: заголовок «Сначала минут 10 разговариваем на бортике» поверх изображения бассейна](examples/design-landing/plavanie-so-skillom.jpg) |
+| ![Сервис для СНТ без скилла: заголовок «Порядок в делах вашего СНТ», справа окно сервиса с придуманной таблицей](examples/design-landing/snt-bez-skilla.png) | ![Сервис для СНТ со скиллом: заголовком стоит цитата председателя, рядом изображение тетради и стопки бумаг](examples/design-landing/snt-so-skillom.jpg) |
+
+Без скилла две разные задачи дают один экран: общий слоган с курсивом слева, карточка справа. «Научиться плавать можно в любом возрасте» — заголовок всех трёх прогонов без скилла.
+
+Со скиллом главной строкой встают слова из заметок: как тренер начинает пробное занятие, что председатель сказал после собрания. Кадр ставится из тех же заметок: бортик бассейна, тетради правления.
+
+Первый экран показан потому, что по нему разница видна сразу: экраны выбраны из шести прогонов со скиллом и трёх без. Страницу скилл ведёт до конца — [лендинг тренера целиком, со скиллом и без](examples/design-landing/README.md#страница-целиком) лежит в [examples/design-landing](examples/design-landing). Там же все прогоны, задания, условия, что не получилось и сколько времени это стоит.
+
 ## Как устроена работа
 
 `redpolitika` создаёт файл `.agents/redpolitika.md`, который читают остальные скиллы.
@@ -189,9 +209,22 @@ redpolitika -> redaktura
              -> post
              -> promo
              -> ux-copy
+             -> design
 ```
 
 Для разовой задачи можно начинать сразу с нужного скилла. Для постоянной работы с одним проектом полезно сначала создать редполитику.
+
+### Дизайн
+
+`design` ведёт страницу целиком — лендинг, сайт, экран интерфейса: собирает с нуля и правит готовую. Слова экрана он не сочиняет: берёт текст человека или отдаёт его `promo`, `ux-copy` и `statya`.
+
+До кода новой страницы скилл ведёт запись в `.agents/design.md`. Он выписывает из материалов проекта слова клиентов, случаи и числа, составляет список композиций первого экрана и выбирает между ними жребием. Главной строкой экрана встают слова из материалов, а не название категории. Если агент умеет создавать изображения, кадр первого экрана ставится изображением по записанной постановке; если нет — собирается кодом.
+
+Страницу в несколько экранов скилл начинает с первого экрана и показывает его: если экран не тот, лучше узнать это до того, как собрана вся страница. Потом называет экраны, которые пойдут следом, и спрашивает, как их делать — по одному за ответ или все сразу. Советует по одному: так каждому экрану достаётся столько же внимания, сколько первому, а поправить работу можно после любого.
+
+Разделы идут в том порядке, в каком человек принимает решение, и устроены по-разному: сравнению — таблица, процессу — шаги. Готовую страницу скилл снимает в браузере на ширине компьютера и телефона, считает повторы оформления и одинаково устроенные разделы и сверяет слова, цвета и шрифты с записью.
+
+Двум скриптам `design` нужны Node.js 22 или новее и Chrome, Chromium, Edge или Brave; сторонних пакетов нет. Агенту нужно право писать в папку проекта и запускать браузер. В песочнице Codex CLI скилл работает не полностью: в нашей пробе запись в `.agents/` была закрыта, а браузер не запускался.
 
 ## Структура репозитория
 
@@ -221,7 +254,14 @@ redaktura-skills/
 ├── ux-copy/
 │   ├── SKILL.md
 │   └── references/
+├── design/
+│   ├── SKILL.md
+│   ├── agents/
+│   ├── assets/
+│   ├── references/
+│   └── scripts/
 ├── examples/
+│   ├── design-landing/
 │   └── hubble-news/
 ├── LICENSE
 └── README.md
@@ -229,4 +269,4 @@ redaktura-skills/
 
 ## Лицензия
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Людмила Сарычева, Никита Архипов. Используйте и адаптируйте свободно, указывая авторство и ссылку на [gladlax.ru](https://gladlax.ru). Полный текст — в файле [LICENSE](LICENSE).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) © 2026 Людмила Сарычева, Никита Архипов. Используйте и адаптируйте свободно, указывая авторство и ссылку: для текстовых скиллов — на [gladlax.ru](https://gladlax.ru), для `design` — на [niar42.com](https://niar42.com). Полный текст — в файле [LICENSE](LICENSE).

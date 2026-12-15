@@ -1,0 +1,4 @@
+interface:
+  display_name: "Дизайн"
+  short_description: "Делает и правит дизайн от задачи экрана"
+  default_prompt: "Use $design to собрать или отредактировать дизайн страницы или интерфейса."

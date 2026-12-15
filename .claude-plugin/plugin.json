@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "redaktura-skills",
   "displayName": "Редактура по Сарычевой",
-  "version": "0.4.0",
-  "description": "Шесть русскоязычных скиллов для редполитики, редактуры, статей, постов, промотекстов и UX-текстов.",
+  "version": "0.5.0",
+  "description": "Семь русскоязычных скиллов для редполитики, редактуры, статей, постов, промотекстов, UX-текстов и дизайна.",
   "author": {
     "name": "Людмила Сарычева и Никита Архипов",
     "url": "https://github.com/N1arko/redaktura-skills"
@@ -16,6 +16,7 @@
     "writing",
     "editing",
     "copywriting",
+    "design",
     "agent-skills"
   ],
   "skills": [
@@ -24,6 +25,7 @@
     "./statya",
     "./post",
     "./promo",
-    "./ux-copy"
+    "./ux-copy",
+    "./design"
   ]
 }
